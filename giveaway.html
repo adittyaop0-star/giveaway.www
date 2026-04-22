@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>100 Rupees Giveaway - Join Now!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        .prize-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            margin-top: 10px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .form-section {
+            padding: 40px 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #999;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .checkbox-group label {
+            margin: 0;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 12px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error select {
+            border-color: #e74c3c;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn.loading {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .success-message {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+            margin-bottom: 20px;
+        }
+
+        .success-message.show {
+            display: block;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .terms {
+            font-size: 12px;
+            color: #999;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .terms a {
+            color: #667eea;
+            text-decoration: none;
+        }
+
+        .terms a:hover {
+            text-decoration: underline;
+        }
+
+        .participant-count {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .participant-count strong {
+            color: #667eea;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎉 100 Rupees Giveaway</h1>
+            <p>Limited Time Offer • Be One of the Lucky Winners!</p>
+            <div class="prize-badge">Prize: ₹100</div>
+        </div>
+
+        <div class="form-section">
+            <div class="participant-count">
+                <p>Participants so far: <strong id="participantCount">0</strong></p>
+            </div>
+
+            <div class="success-message" id="successMessage">
+                <strong>✓ Success!</strong><br>
+                Thank you for participating! Check your email for updates.
+            </div>
+
+            <form id="giveawayForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input 
+                        type="text" 
+                        id="fullName" 
+                        name="fullName" 
+                        placeholder="Enter your full name"
+                        required
+                    >
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email"
+                        required
+                    >
+                    <div class="error-message" id="emailError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="Enter your 10-digit phone number"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+                    <div class="error-message" id="phoneError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="city">City *</label>
+                    <input 
+                        type="text" 
+                        id="city" 
+                        name="city" 
+                        placeholder="Enter your city"
+                        required
+                    >
+                    <div class="error-message" id="cityError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="referralCode">Referral Code (Optional)</label>
+                    <input 
+                        type="text" 
+                        id="referralCode" 
+                        name="referralCode" 
+                        placeholder="If you have a referral code"
+                    >
+                </div>
+
+                <div class="checkbox-group">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms" 
+                        required
+                    >
+                    <label for="terms">I agree to the terms and conditions</label>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    Enter the Giveaway
+                </button>
+            </form>
+
+            <div class="terms">
+                <p>📧 We respect your privacy. No spam, guaranteed.<br>
+                <a href="#privacy">Privacy Policy</a> • <a href="#terms">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load participant count from localStorage
+        function loadParticipantCount() {
+            const count = localStorage.getItem('giveawayParticipants') || '0';
+            document.getElementById('participantCount').textContent = count;
+            return parseInt(count);
+        }
+
+        // Validate form
+        function validateForm(formData) {
+            const errors = {};
+
+            if (!formData.fullName.trim()) {
+                errors.fullName = 'Full name is required';
+            } else if (formData.fullName.trim().length < 3) {
+                errors.fullName = 'Name must be at least 3 characters';
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(formData.email)) {
+                errors.email = 'Please enter a valid email';
+            }
+
+            if (!formData.phone.match(/^[0-9]{10}$/)) {
+                errors.phone = 'Phone must be a 10-digit number';
+            }
+
+            if (!formData.city.trim()) {
+                errors.city = 'City is required';
+            }
+
+            if (!formData.terms) {
+                errors.terms = 'You must agree to the terms';
+            }
+
+            return errors;
+        }
+
+        // Display errors
+        function displayErrors(errors) {
+            // Clear previous errors
+            document.querySelectorAll('.form-group').forEach(group => {
+                group.classList.remove('error');
+            });
+            document.querySelectorAll('.error-message').forEach(msg => {
+                msg.classList.remove('show');
+            });
+
+            // Show new errors
+            Object.keys(errors).forEach(fieldName => {
+                const errorElement = document.getElementById(fieldName + 'Error');
+                const formGroup = document.querySelector(`[name="${fieldName}"]`).parentElement;
+                
+                if (errorElement) {
+                    errorElement.textContent = errors[fieldName];
+                    errorElement.classList.add('show');
+                    formGroup.classList.add('error');
+                }
+            });
+        }
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                city: document.getElementById('city').value,
+                referralCode: document.getElementById('referralCode').value,
+                terms: document.getElementById('terms').checked,
+                timestamp: new Date().toLocaleString()
+            };
+
+            const errors = validateForm(formData);
+
+            if (Object.keys(errors).length > 0) {
+                displayErrors(errors);
+                return;
+            }
+
+            // Show loading state
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = 'Submitting...';
+            submitBtn.disabled = true;
+
+            // Simulate submission
+            setTimeout(() => {
+                // Save data to localStorage
+                let participants = JSON.parse(localStorage.getItem('giveawayEntries') || '[]');
+                participants.push(formData);
+                localStorage.setItem('giveawayEntries', JSON.stringify(participants));
+
+                // Update participant count
+                const newCount = parseInt(localStorage.getItem('giveawayParticipants') || '0') + 1;
+                localStorage.setItem('giveawayParticipants', newCount.toString());
+                document.getElementById('participantCount').textContent = newCount;
+
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.classList.add('show');
+
+                // Reset form
+                document.getElementById('giveawayForm').reset();
+
+                // Reset button
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = 'Enter the Giveaway';
+                submitBtn.disabled = false;
+
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 5000);
+
+                // Log to console (in real app, send to server)
+                console.log('Submission saved:', formData);
+            }, 1500);
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadParticipantCount();
+        });
+    </script>
+</body>
+</html>
